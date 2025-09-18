@@ -33,6 +33,22 @@ public:
 		price = prc;
 	}
 
+	Car(const Car& car) // constructor of copy
+	{
+		model = new char[strlen(car.model) + 1];
+		strcpy_s(model, strlen(car.model) + 1, car.model);
+
+		country = new char[strlen(car.country) + 1];
+		strcpy_s(country, strlen(car.country) + 1, car.country);
+
+		color = new char[strlen(car.color) + 1];
+		strcpy_s(color, strlen(car.color) + 1, car.color);
+
+		year = car.year;
+
+		price = car.price;
+	}
+
 	~Car() // destructor
 	{
 		delete[] model;
@@ -105,4 +121,7 @@ int main() // клент
 
 	Car car2("BMW", "Germany", "White", 2020, 42000); // виклик конструктора з параметрами
 	car2.Print();
+
+	Car car3 = car1;
+	car3.Print();
 }
